@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Menu - FoodHub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f8f8;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #fff;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .back-btn:hover {
+            color: #ff6b6b;
+        }
+
+        .cart-btn {
+            position: relative;
+            padding: 0.6rem 1.5rem;
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #fff;
+            color: #ff6b6b;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border: 2px solid #ff6b6b;
+        }
+
+        /* Restaurant Header */
+        .restaurant-header {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ffa06b 100%);
+            color: white;
+            padding: 2rem;
+        }
+
+        .restaurant-info-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .restaurant-title {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .restaurant-meta {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* Menu Section */
+        .menu-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .menu-title {
+            font-size: 2rem;
+            color: #333;
+        }
+
+        .search-filter {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .search-box {
+            padding: 0.6rem 1.2rem;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+            font-size: 1rem;
+            width: 250px;
+        }
+
+        .filter-select {
+            padding: 0.6rem 1.2rem;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .menu-item {
+            background-color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            gap: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .menu-item:hover {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .menu-item.unavailable {
+            opacity: 0.6;
+        }
+
+        .menu-item.unavailable::after {
+            content: 'Currently Unavailable';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            z-index: 10;
+        }
+
+        .menu-image {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            flex-shrink: 0;
+        }
+
+        .menu-details {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+        }
+
+        .item-name {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .veg-indicator {
+            width: 18px;
+            height: 18px;
+            border: 2px solid;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 0.3rem;
+        }
+
+        .veg-indicator.veg {
+            border-color: #0f8a3e;
+        }
+
+        .veg-indicator.non-veg {
+            border-color: #d32f2f;
+        }
+
+        .veg-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .veg .veg-dot {
+            background-color: #0f8a3e;
+        }
+
+        .non-veg .veg-dot {
+            background-color: #d32f2f;
+        }
+
+        .item-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            color: #0f8a3e;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .item-description {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .add-to-cart {
+            padding: 0.7rem 2rem;
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+
+        .add-to-cart:hover {
+            background-color: #ff5252;
+            transform: scale(1.05);
+        }
+
+        .add-to-cart:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .bestseller-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: #ff6b6b;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-item {
+                flex-direction: column;
+            }
+
+            .menu-image {
+                width: 100%;
+                height: 200px;
+            }
+
+            .search-filter {
+                flex-direction: column;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .restaurant-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="back-btn">
+                ← Back to Restaurants
+            </a>
+            <button class="cart-btn">
+                🛒 Cart
+                <span class="cart-badge">3</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Restaurant Header -->
+    <div class="restaurant-header">
+        <div class="restaurant-info-container">
+            <h1 class="restaurant-title">The Food Palace</h1>
+            <p>North Indian, Chinese, Continental</p>
+            <div class="restaurant-meta">
+                <div class="meta-item">
+                    <span>⭐</span>
+                    <span>4.5 (1200+ ratings)</span>
+                </div>
+                <div class="meta-item">
+                    <span>⏱️</span>
+                    <span>25-30 mins</span>
+                </div>
+                <div class="meta-item">
+                    <span>💰</span>
+                    <span>₹300 for two</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Section -->
+    <div class="menu-container">
+        <div class="section-header">
+            <h2 class="menu-title">Menu</h2>
+            <div class="search-filter">
+                <input type="text" class="search-box" placeholder="Search for dishes...">
+                <select class="filter-select">
+                    <option value="all">All Items</option>
+                    <option value="veg">Veg Only</option>
+                    <option value="non-veg">Non-Veg</option>
+                    <option value="bestseller">Bestsellers</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="menu-grid">
+            <!-- Menu Item 1 -->
+            <div class="menu-item">
+                <span class="bestseller-badge">⭐ Bestseller</span>
+                <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400" alt="Paneer Tikka Masala" class="menu-image">
+                <div class="menu-details">
+                    <div>
+                        <div class="item-header">
+                            <div>
+                                <div class="veg-indicator veg">
+                                    <div class="veg-dot"></div>
+                                </div>
+                                <h3 class="item-name">Paneer Tikka Masala</h3>
+                            </div>
+                        </div>
+                        <div class="item-rating">
+                            ⭐ 4.6 (250 ratings)
+                        </div>
+                        <p class="item-description">Tender cottage cheese cubes marinated in spices and grilled to perfection, served in a rich creamy tomato gravy</p>
+                    </div>
+                    <div class="item-footer">
+                        <span class="item-price">₹320</span>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Item 2 -->
+            <div class="menu-item">
+                <span class="bestseller-badge">⭐ Bestseller</span>
+                <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=400" alt="Butter Chicken" class="menu-image">
+                <div class="menu-details">
+                    <div>
+                        <div class="item-header">
+                            <div>
+                                <div class="veg-indicator non-veg">
+                                    <div class="veg-dot"></div>
+                                </div>
+                                <h3 class="item-name">Butter Chicken</h3>
+                            </div>
+                        </div>
+                        <div class="item-rating">
+                            ⭐ 4.8 (520 ratings)
+                        </div>
+                        <p class="item-description">Succulent chicken pieces cooked in a smooth butter and tomato gravy, a timeless classic that never disappoints</p>
+                    </div>
+                    <div class="item-footer">
+                        <span class="item-price">₹380</span>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Item 3 -->
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400" alt="Margherita Pizza" class="menu-image">
+                <div class="menu-details">
+                    <div>
+                        <div class="item-header">
+                            <div>
+                                <div class="veg-indicator veg">
+                                    <div class="veg-dot"></div>
+                                </div>
+                                <h3 class="item-name">Margherita Pizza</h3>
+                            </div>
+                        </div>
+                        <div class="item-rating">
+                            ⭐ 4.4 (180 ratings)
+                        </div>
+                        <p class="item-description">Classic Italian pizza with fresh mozzarella, tomatoes, basil, and our signature wood-fired thin crust</p>
+                    </div>
+                    <div class="item-footer">
+                        <span class="item-price">₹280</span>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Item 4 -->
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400" alt="Chicken Biryani" class="menu-image">
+                <div class="menu-details">
+                    <div>
+                        <div class="item-header">
+                            <div>
+                                <div class="veg-indicator non-veg">
+                                    <div class="veg-dot"></div>
+                                </div>
+                                <h3 class="item-name">Hyderabadi Chicken Biryani</h3>
+                            </div>
+                        </div>
+                        <div class="item-rating">
+                            ⭐ 4.7 (420 ratings)
+                        </div>
+                        <p class="item-description">Aromatic basmati rice layered with tender chicken, cooked with authentic spices and herbs, served with raita</p>
+                    </div>
+                    <div class="item-footer">
+                        <span class="item-price">₹350</span>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Item 5 - Unavailable -->
+            <div class="menu-item unavailable">
+                <img src="https://images.unsplash.com/photo-1567620832903-9fc6debc209f?w=400" alt="Pasta Alfredo" class="menu-image">
+                <div class="menu-details">
+                    <div>
+                        <div class="item-header">
+                            <div>
+                                <div class="veg-indicator veg">
+                                    <div class="veg-dot"></div>
+                                </div>
+                                <h3 class="item-name">Pasta Alfredo</h3>
+                            </div>
+                        </div>
+                        <div class="item-rating">
+                            ⭐ 4.3 (95 ratings)
+                        </div>
+                        <p class="item-description">Creamy fettuccine pasta tossed in a rich parmesan and butter sauce with herbs and garlic</p>
+                    </div>
+                    <div class="item-footer">
+                        <span class="item-price">₹290</span>
+                        <button class="add-to-cart" disabled>Unavailable</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Item 6 -->
+            <div class="menu-item">
+                <span class="bestseller-badge">⭐ Bestseller</span>
+                <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=400" alt="Hakka Noodles" class="menu-image">
+                <div class="menu-details">
+                    <div>
+                        <div class="item-header">
+                            <div>
+                                <div class="veg-indicator veg">
+                                    <div class="veg-dot"></div>
+                                </div>
+                                <h3 class="item-name">Veg Hakka Noodles</h3>
+                            </div>
+                        </div>
+                        <div class="item-rating">
+                            ⭐ 4.5 (310 ratings)
+                        </div>
+                        <p class="item-description">Stir-fried noodles with fresh vegetables, tossed in Indo-Chinese sauces and spices for the perfect taste</p>
+                    </div>
+                    <div class="item-footer">
+                        <span class="item-price">₹220</span>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Item 7 -->
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1594007654729-407eedc4be65?w=400" alt="Caesar Salad" class="menu-image">
+                <div class="menu-details">
+                    <div>
+                        <div class="item-header">
+                            <div>
+                                <div class="veg-indicator veg">
+                                    <div class="veg-dot"></div>
+                                </div>
+                                <h3 class="item-name">Classic Caesar Salad</h3>
+                            </div>
+                        </div>
+                        <div class="item-rating">
+                            ⭐ 4.2 (85 ratings)
+                        </div>
+                        <p class="item-description">Fresh romaine lettuce with parmesan cheese, croutons, and our house-made Caesar dressing</p>
+                    </div>
+                    <div class="item-footer">
+                        <span class="item-price">₹180</span>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Item 8 -->
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400" alt="Grilled Fish" class="menu-image">
+                <div class="menu-details">
+                    <div>
+                        <div class="item-header">
+                            <div>
+                                <div class="veg-indicator non-veg">
+                                    <div class="veg-dot"></div>
+                                </div>
+                                <h3 class="item-name">Grilled Fish Fillet</h3>
+                            </div>
+                        </div>
+                        <div class="item-rating">
+                            ⭐ 4.6 (165 ratings)
+                        </div>
+                        <p class="item-description">Fresh fish fillet marinated with lemon and herbs, grilled to perfection, served with sautéed vegetables</p>
+                    </div>
+                    <div class="item-footer">
+                        <span class="item-price">₹450</span>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Item 9 - Unavailable -->
+            <div class="menu-item unavailable">
+                <img src="https://images.unsplash.com/photo-1612874742237-6526221588e3?w=400" alt="Chocolate Brownie" class="menu-image">
+                <div class="menu-details">
+                    <div>
+                        <div class="item-header">
+                            <div>
+                                <div class="veg-indicator veg">
+                                    <div class="veg-dot"></div>
+                                </div>
+                                <h3 class="item-name">Death by Chocolate Brownie</h3>
+                            </div>
+                        </div>
+                        <div class="item-rating">
+                            ⭐ 4.9 (380 ratings)
+                        </div>
+                        <p class="item-description">Rich, fudgy chocolate brownie served warm with vanilla ice cream and chocolate sauce drizzle</p>
+                    </div>
+                    <div class="item-footer">
+                        <span class="item-price">₹160</span>
+                        <button class="add-to-cart" disabled>Unavailable</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Item 10 -->
+            <div class="menu-item">
+                <span class="bestseller-badge">⭐ Bestseller</span>
+                <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400" alt="Mango Lassi" class="menu-image">
+                <div class="menu-details">
+                    <div>
+                        <div class="item-header">
+                            <div>
+                                <div class="veg-indicator veg">
+                                    <div class="veg-dot"></div>
+                                </div>
+                                <h3 class="item-name">Mango Lassi</h3>
+                            </div>
+                        </div>
+                        <div class="item-rating">
+                            ⭐ 4.7 (290 ratings)
+                        </div>
+                        <p class="item-description">Refreshing traditional yogurt-based drink blended with sweet mangoes and a hint of cardamom</p>
+                    </div>
+                    <div class="item-footer">
+                        <span class="item-price">₹80</span>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

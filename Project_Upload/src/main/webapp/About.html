@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - FoodHub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f8f8;
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #fff;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b6b;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ffa06b 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Main Content */
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Story Section */
+        .story-section {
+            background-color: white;
+            border-radius: 12px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: #ff6b6b;
+            border-radius: 2px;
+        }
+
+        .story-content {
+            max-width: 900px;
+            margin: 0 auto;
+            color: #666;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .story-content p {
+            margin-bottom: 1.2rem;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ff6b6b;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        /* Values Section */
+        .values-section {
+            background-color: white;
+            border-radius: 12px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .value-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 12px;
+            background-color: #fafafa;
+            transition: all 0.3s;
+        }
+
+        .value-card:hover {
+            background-color: #fff5f5;
+            transform: translateY(-3px);
+        }
+
+        .value-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .value-title {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+
+        .value-description {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Team Section */
+        .team-section {
+            background-color: white;
+            border-radius: 12px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .team-member {
+            text-align: center;
+        }
+
+        .member-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ffa06b 100%);
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .team-member:hover .member-photo {
+            transform: scale(1.05);
+            box-shadow: 0 6px 25px rgba(255, 107, 107, 0.3);
+        }
+
+        .member-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.3rem;
+        }
+
+        .member-role {
+            color: #ff6b6b;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ffa06b 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 3rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(255, 107, 107, 0.3);
+        }
+
+        .cta-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-subtitle {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            padding: 1rem 3rem;
+            background-color: white;
+            color: #ff6b6b;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer */
+     .footer {
+	background: linear-gradient(135deg, #ff6b6b, #ffa06b);
+    color: #fff;
+	padding: 50px 20px 20px;
+	font-family: 'Segoe UI', sans-serif;
+}
+
+.footer-container {
+	max-width: 1200px;
+	margin: auto;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 30px;
+}
+
+.footer h2, .footer h3 {
+	color: #fff;
+	margin-bottom: 15px;
+}
+
+.footer-brand p {
+	max-width: 280px;
+	line-height: 1.6;
+}
+
+.footer-links ul {
+	list-style: none;
+	padding: 0;
+}
+
+.footer-links ul li {
+	margin-bottom: 8px;
+}
+
+.footer-links ul li a {
+	color: #ccc;
+	text-decoration: none;
+	transition: 0.3s;
+}
+
+.footer-links ul li a:hover {
+	color: #222;
+	padding-left: 5px;
+}
+
+.footer-contact p {
+	margin: 6px 0;
+}
+
+.footer-social .social-icons a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 38px;
+	height: 38px;
+	margin-right: 8px;
+	border-radius: 50%;
+	background: #222;
+	color: #fff;
+	transition: 0.3s;
+	font-size: 16px;
+}
+
+.footer-social .social-icons a {
+    background: rgba(255,255,255,0.2);
+}
+
+.footer-social .social-icons a:hover {
+	background: #fff;
+    color: #ff6b6b;
+}
+
+.footer-bottom {
+	margin-top: 40px;
+	border-top: 1px solid rgba(255,255,255,0.4);
+	padding-top: 15px;
+	display: flex;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	font-size: 14px;
+}
+
+        
+
+        
+        @media (max-width: 992px) {
+            .stats-section {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .about-container {
+                padding: 2rem 1rem;
+            }
+
+            .story-section,
+            .values-section,
+            .team-section,
+            .cta-section {
+                padding: 2rem 1.5rem;
+            }
+
+            .stats-section,
+            .values-grid,
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+        
+        
+    </style>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🍔 FoodHub</div>
+            <ul class="nav-links">
+                <li><a href="HomeServlet">Home</a></li>
+                <li><a href="About.html">About</a></li>
+                <li><a href="Contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">About FoodHub</h1>
+            <p class="hero-subtitle">Connecting food lovers with their favorite restaurants since 2025</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="about-container">
+        <!-- Story Section -->
+        <section class="story-section">
+            <h2 class="section-title">Our Story</h2>
+            <div class="story-content">
+                <p>
+                    FoodHub was born from a simple idea: everyone deserves access to delicious food from their favorite restaurants, delivered right to their doorstep. Founded in 2025, we set out to revolutionize the food delivery experience by creating a platform that connects hungry customers with the best local restaurants.
+                </p>
+                <p>
+                    Our journey began with a small team of food enthusiasts who believed that ordering food online should be simple, fast, and enjoyable. Today, we're proud to serve thousands of customers across multiple cities, partnering with hundreds of restaurants to bring diverse culinary experiences to your home.
+                </p>
+                <p>
+                    At FoodHub, we're more than just a food delivery service. We're a community that celebrates good food, supports local businesses, and brings people together over shared meals. Every order placed on our platform helps support local restaurants and creates opportunities for our delivery partners.
+                </p>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <div class="stat-card">
+                <div class="stat-icon">🍽️</div>
+                <div class="stat-number">1000+</div>
+                <div class="stat-label">Partner Restaurants</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-number">50K+</div>
+                <div class="stat-label">Happy Customers</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🚚</div>
+                <div class="stat-number">100K+</div>
+                <div class="stat-label">Orders Delivered</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🌆</div>
+                <div class="stat-number">25+</div>
+                <div class="stat-label">Cities Served</div>
+            </div>
+        </section>
+
+        <!-- Values Section -->
+        <section class="values-section">
+            <h2 class="section-title">Our Values</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">⚡</div>
+                    <h3 class="value-title">Speed</h3>
+                    <p class="value-description">
+                        We value your time. Our efficient delivery network ensures your food arrives hot and fresh, right when you want it.
+                    </p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">⭐</div>
+                    <h3 class="value-title">Quality</h3>
+                    <p class="value-description">
+                        We partner only with restaurants that meet our high standards for food quality, hygiene, and customer service.
+                    </p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🤝</div>
+                    <h3 class="value-title">Trust</h3>
+                    <p class="value-description">
+                        Your satisfaction is our priority. We ensure transparent pricing, reliable service, and responsive customer support.
+                    </p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🌱</div>
+                    <h3 class="value-title">Sustainability</h3>
+                    <p class="value-description">
+                        We're committed to reducing our environmental impact through eco-friendly packaging and sustainable practices.
+                    </p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">💡</div>
+                    <h3 class="value-title">Innovation</h3>
+                    <p class="value-description">
+                        We constantly improve our platform with new features to enhance your food ordering experience.
+                    </p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">❤️</div>
+                    <h3 class="value-title">Community</h3>
+                    <p class="value-description">
+                        We support local restaurants and create earning opportunities for delivery partners in our communities.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="team-section">
+            <h2 class="section-title">Meet Our Team</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-photo">👨‍💼</div>
+                    <div class="member-name">John Smith</div>
+                    <div class="member-role">CEO & Founder</div>
+                </div>
+                <div class="team-member">
+                    <div class="member-photo">👩‍💼</div>
+                    <div class="member-name">Sarah Johnson</div>
+                    <div class="member-role">Chief Technology Officer</div>
+                </div>
+                <div class="team-member">
+                    <div class="member-photo">👨‍💻</div>
+                    <div class="member-name">Michael Chen</div>
+                    <div class="member-role">Head of Operations</div>
+                </div>
+                <div class="team-member">
+                    <div class="member-photo">👩‍🍳</div>
+                    <div class="member-name">Emily Rodriguez</div>
+                    <div class="member-role">Restaurant Partnerships</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <h2 class="cta-title">Ready to Order?</h2>
+            <p class="cta-subtitle">Join thousands of satisfied customers and experience the FoodHub difference today!</p>
+            <a href="HomeServlet" class="cta-button">Start Ordering Now</a>
+        </section>
+    </div>
+
+      <!-- Footer -->
+<footer class="footer">
+    <div class="footer-container">
+
+        <!-- Brand -->
+        <div class="footer-brand">
+            <h2>🍔 FoodHub</h2>
+            <p>Your favorite food, delivered fast & fresh.</p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="HomeServlet">Home</a></li>
+                <li><a href="About.html">About Us</a></li>
+                <li><a href="Contact.html">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-contact">
+            <h3>Contact</h3>
+            <p>📍 Pune, India</p>
+            <p>📞 +91 98765 4200</p>
+            <p>✉ support@foodhub.com</p>
+        </div>
+
+        <!-- Social -->
+        <div class="footer-social">
+            <h3>Follow Us</h3>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-x-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bottom -->
+    <div class="footer-bottom">
+        <p>&copy; 2025 FoodHub. All rights reserved.</p>
+        <p>Made with ❤️ for food lovers</p>
+    </div>
+</footer>
+
+</body>
+</html>

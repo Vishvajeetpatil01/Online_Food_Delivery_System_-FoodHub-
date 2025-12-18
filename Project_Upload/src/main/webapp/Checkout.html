@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - FoodHub</title>
+    <style>
+     * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f8f8;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #fff;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #ff6b6b;
+}
+
+/* Main Container */
+.checkout-container {
+    max-width: 1400px;
+    margin: 2rem auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 2rem;
+}
+
+/* Left Section - Form */
+.checkout-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.section-card {
+    background-color: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.section-icon {
+    font-size: 1.3rem;
+}
+
+.section-title {
+    font-size: 1.2rem;
+    color: #333;
+    font-weight: 600;
+}
+
+/* Address Option */
+.address-option {
+    padding: 1rem;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 8px;
+    margin-bottom: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    display: block;
+}
+
+.address-option:hover {
+    border-color: #ff6b6b;
+    background-color: #fffafa;
+}
+
+.address-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.address-option input[type="radio"]:checked + .address-type {
+    background-color: #ff6b6b;
+}
+
+.address-option:has(input[type="radio"]:checked) {
+    border-color: #ff6b6b;
+    background-color: #fffafa;
+}
+
+.address-option:has(input[type="radio"]:checked)::after {
+    content: '✓';
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 24px;
+    height: 24px;
+    background-color: #ff6b6b;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.address-type {
+    display: inline-block;
+    padding: 0.25rem 0.7rem;
+    background-color: #666;
+    color: white;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+    text-transform: uppercase;
+    transition: background-color 0.2s;
+}
+
+.address-details h4 {
+    font-size: 1rem;
+    color: #333;
+    margin-bottom: 0.4rem;
+    margin-top: 0.4rem;
+    font-weight: 600;
+}
+
+.address-details p {
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 0.2rem;
+    font-size: 0.9rem;
+}
+
+.add-address-btn {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1.5px dashed #ff6b6b;
+    background-color: transparent;
+    color: #ff6b6b;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    text-align: center;
+    text-decoration: none;
+    display: block;
+}
+
+.add-address-btn:hover {
+    background-color: #fffafa;
+}
+
+/* Payment Option */
+.payment-option {
+    padding: 1rem;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 8px;
+    margin-bottom: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+}
+
+.payment-option:hover {
+    border-color: #ff6b6b;
+    background-color: #fffafa;
+}
+
+.payment-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.payment-option:has(input[type="radio"]:checked) {
+    border-color: #ff6b6b;
+    background-color: #fffafa;
+}
+
+.payment-option:has(input[type="radio"]:checked)::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    right: 1rem;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    background-color: #ff6b6b;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.payment-icon {
+    width: 45px;
+    height: 45px;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.payment-details h4 {
+    font-size: 1rem;
+    color: #333;
+    margin-bottom: 0.2rem;
+    font-weight: 600;
+}
+
+.payment-details p {
+    color: #666;
+    font-size: 0.85rem;
+}
+
+/* Order Summary - Right Side */
+.order-summary {
+    background-color: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    height: fit-content;
+    position: sticky;
+    top: 100px;
+}
+
+.summary-title {
+    font-size: 1.3rem;
+    margin-bottom: 1.2rem;
+    color: #333;
+    font-weight: 600;
+}
+
+.order-items {
+    max-height: 280px;
+    overflow-y: auto;
+    margin: 1.2rem 0;
+    padding-right: 0.5rem;
+}
+
+.order-items::-webkit-scrollbar {
+    width: 5px;
+}
+
+.order-items::-webkit-scrollbar-thumb {
+    background-color: #ddd;
+    border-radius: 3px;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.order-item:last-child {
+    border-bottom: none;
+}
+
+.item-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.item-name {
+    font-weight: 600;
+    color: #333;
+    font-size: 0.95rem;
+}
+
+.item-qty {
+    color: #666;
+    font-size: 0.85rem;
+}
+
+.item-price {
+    font-weight: 600;
+    color: #333;
+    flex-shrink: 0;
+    margin-left: 1rem;
+    font-size: 0.95rem;
+}
+
+/* Bill Details */
+.bill-details {
+    border-top: 1px solid #e8e8e8;
+    padding-top: 1rem;
+    margin-top: 1rem;
+}
+
+.bill-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.7rem;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.bill-row.total {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #333;
+    padding-top: 1rem;
+    border-top: 1px solid #e8e8e8;
+    margin-top: 1rem;
+}
+
+/* Place Order Button */
+.place-order-btn {
+    width: 100%;
+    padding: 1rem;
+    background-color: #ff6b6b;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 1.2rem;
+}
+
+.place-order-btn:hover {
+    background-color: #ff5252;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+}
+
+.secure-payment {
+    text-align: center;
+    color: #666;
+    font-size: 0.85rem;
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .checkout-container {
+        grid-template-columns: 1fr;
+    }
+
+    .order-summary {
+        position: static;
+    }
+}
+
+@media (max-width: 768px) {
+    .checkout-container {
+        padding: 0 1rem;
+        margin: 1rem auto;
+    }
+
+    .section-card {
+        padding: 1.2rem;
+    }
+
+    .address-option,
+    .payment-option {
+        padding: 0.9rem;
+    }
+
+    .section-title {
+        font-size: 1.1rem;
+    }
+
+    .payment-option {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .payment-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.4rem;
+    }
+
+    .order-summary {
+        padding: 1.2rem;
+    }
+}
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">🍔 FoodHub</div>
+    </div>
+</nav>
+
+<div class="checkout-container">
+
+</div>
+
+    <!-- LEFT SECTION -->
+    <form action="placeOrder" method="post" class="checkout-form">
+
+        <!-- Delivery Address -->
+        <div class="section-card">
+            <div class="section-header">
+                <span class="section-icon">📍</span>
+                <h2 class="section-title">Delivery Address</h2>
+            </div>
+
+                <label class="address-option">
+                    <input type="radio" name="addressId" value="${addr.id}" required>
+                    <div class="address-details">
+                        <h4>${addr.name}</h4>    
+                    </div>
+                </label>
+
+        </div>
+
+        <!-- Payment Method -->
+        <div class="section-card">
+            <div class="section-header">
+                <span class="section-icon">💳</span>
+                <h2 class="section-title">Payment Method</h2>
+            </div>
+
+            <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="COD" required>
+                <div class="payment-icon">💰</div>
+                <div class="payment-details">
+                    <h4>Cash on Delivery</h4>
+                    <p>Pay when your order arrives</p>
+                </div>
+            </label>
+
+            <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="CARD">
+                <div class="payment-icon">💳</div>
+                <div class="payment-details">
+                    <h4>Credit / Debit Card</h4>
+                    <p>Visa, RuPay, Mastercard</p>
+                </div>
+            </label>
+
+            <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="UPI">
+                <div class="payment-icon">📱</div>
+                <div class="payment-details">
+                    <h4>UPI Payment</h4>
+                    <p>Google Pay, PhonePe, Paytm</p>
+                </div>
+            </label>
+        </div>
+
+
+    <!-- RIGHT SIDE ORDER SUMMARY -->
+    <div class="order-summary">
+        <h2 class="summary-title">Order Summary</h2>
+
+        <div style="background:#fff5f5; padding:1rem; border-left:4px solid #ff6b6b;">
+            <p><b>${restaurant.name}</b></p>
+            <p>⏱️ Delivery in 25–30 mins</p>
+        </div>
+
+        <div class="order-items">
+            <c:forEach var="item" items="${cartItems}">
+                <div class="order-item">
+                    <div class="item-info">
+                        <span class="item-name">${item.name}</span>
+                        <span class="item-qty">Qty: ${item.quantity}</span>
+                    </div>
+                    <span class="item-price">₹${item.totalPrice}</span>
+                </div>
+            </c:forEach>
+        </div>
+
+        <div class="bill-details">
+            <div class="bill-row"><span>Item Total</span> <span>₹${totalAmount}</span></div>
+            <div class="bill-row"><span>Delivery Fee</span> <span>₹${deliveryFee}</span></div>
+            <div class="bill-row"><span>Platform Fee</span> <span>₹${platformFee}</span></div>
+            <div class="bill-row"><span>GST (5%)</span> <span>₹${gst}</span></div>
+            <div class="bill-row" style="color:green;">
+                <span>Discount</span>
+                <span>- ₹${discount}</span>
+            </div>
+
+            <div class="bill-row total">
+                <span>Total Amount</span>
+                <span>₹${finalAmount}</span>
+            </div>
+        </div>
+
+        <button type="submit" form="checkoutForm" class="place-order-btn">
+            Place Order
+        </button>
+
+        <div class="secure-payment">🔒 Secure & Safe Payment</div>
+    </div>
+</div>
+</body>
+</html>
